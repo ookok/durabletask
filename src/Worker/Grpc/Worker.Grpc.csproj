@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.0;net6.0;net8.0;net10.0</TargetFrameworks>
+    <PackageDescription>The gRPC worker for the Durable Task Framework.</PackageDescription>
+    <EnableStyleCop>true</EnableStyleCop>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Core/Worker.csproj" />
+    <ProjectReference Include="../../Abstractions/Abstractions.csproj" />
+    <ProjectReference Include="../../Grpc/Grpc.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" />
+    <SharedSection Include="Core" />
+    <SharedSection Include="DependencyInjection" />
+    <SharedSection Include="Grpc" />
+  </ItemGroup>
+</Project>

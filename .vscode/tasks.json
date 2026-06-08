@@ -1,0 +1,48 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "type": "shell",
+        "command": "dotnet",
+        "args": [
+          "build",
+          "${workspaceRoot}/Microsoft.DurableTask.sln",
+          "/property:GenerateFullPaths=true",
+          "/consoleloggerparameters:NoSummary"
+        ],
+        "label": "build",
+        "group": {
+          "kind": "build",
+          "isDefault": true
+        },
+        "problemMatcher": "$msCompile"
+      },
+      {
+        "label": "build (AzureFunctionsApp)",
+        "command": "dotnet",
+        "args": [
+          "build",
+          "${workspaceFolder}/samples/AzureFunctionsApp",
+          "/property:GenerateFullPaths=true",
+          "/consoleloggerparameters:NoSummary"
+        ],
+        "type": "shell",
+        "group": {
+          "kind": "build"
+        },
+        "problemMatcher": "$msCompile",
+      },
+      {
+        "type": "func",
+        "dependsOn": "build (AzureFunctionsApp)",
+        "options": {
+          "cwd": "${workspaceFolder}/out/samples/bin/Debug/AzureFunctionsApp/net8.0"
+        },
+        "command": "host start",
+        "isBackground": true,
+        "problemMatcher": "$func-dotnet-watch"
+      }
+    ]
+  }

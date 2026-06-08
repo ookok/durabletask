@@ -1,0 +1,1 @@
+- Microsoft.Azure.DurableTask.Core dependency increased to `3.0.0`

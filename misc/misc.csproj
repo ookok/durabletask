@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.Build.NoTargets">
+
+  <!--
+    This project is a way to show miscelaneous files in VS without
+    needing to add them one by one to the sln.
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IncludeShared>false</IncludeShared>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(RepoRoot).editorconfig" />
+    <None Include="$(RepoRoot).gitignore" />
+    <None Include="$(RepoRoot)azure-pipelines-release.yml" />
+    <None Include="$(RepoRoot)Directory.Build.*" />
+    <None Include="$(RepoRoot)*.md" />
+    <None Include="$(RepoRoot)nuget.config" />
+    <None Include="$(EngRoot)**" LinkBase="eng" />
+    <None Include="$(RepoRoot).github/**" LinkBase="github" />
+    <None Include="$(RepoRoot)doc/**" LinkBase="doc" />
+  </ItemGroup>
+
+</Project>
